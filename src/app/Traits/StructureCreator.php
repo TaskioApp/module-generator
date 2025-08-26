@@ -53,7 +53,7 @@ trait StructureCreator
      */
     private function createController(): void
     {
-        $namespace = "{$this->namespace}{$this->moduleName}\\\Http\\Controllers";
+        $namespace = "{$this->namespace}{$this->moduleName}\\Http\\Controllers";
         $path = base_path($this->basePath . $this->moduleName . '/src/app/Http/Controllers/' . $this->moduleName . 'Controller.php');
 
         if (!file_exists($path)) {
@@ -72,7 +72,7 @@ trait StructureCreator
      */
     private function createModel(): void
     {
-        $namespace = "{$this->namespace}{$this->moduleName}\\\Models";
+        $namespace = "{$this->namespace}{$this->moduleName}\\Models";
         $path = base_path($this->basePath . $this->moduleName . '/src/app/Models/' . $this->moduleName . '.php');
 
         if (!file_exists($path)) {
@@ -91,7 +91,7 @@ trait StructureCreator
      */
     private function createServiceProvider(): void
     {
-        $namespace = "{$this->namespace}{$this->moduleName}\\\Providers";
+        $namespace = "{$this->namespace}{$this->moduleName}\\Providers";
         $path = base_path($this->basePath . $this->moduleName . '/src/app/Providers/' . $this->moduleName . 'ServiceProvider.php');
 
         if (!file_exists($path)) {
@@ -110,12 +110,13 @@ trait StructureCreator
      */
     private function createCommand(): void
     {
-        $namespace = "{$this->namespace}{$this->moduleName}\\\Console\\Commands";
-        $path = base_path($this->basePath . $this->moduleName . '/src/app/Console/Commands/' . $this->moduleName . '.php');
+        $namespace = "{$this->namespace}{$this->moduleName}\\Console\\Commands";
+        $path = base_path($this->basePath . $this->moduleName . '/src/app/Console/Commands/' . $this->moduleName . 'Command.php');
+        $className = $this->moduleName . 'Command';
         $commandSignature = 'taskio:' . Str::snake($this->moduleName);
 
         if (!file_exists($path)) {
-            $stub = "<?php\n\nnamespace $namespace;\n\nuse Illuminate\\Console\\Command;\n\nclass $this->moduleName extends Command\n{\n    protected \$signature = '$commandSignature';\n    protected \$description = 'Command for $this->moduleName module';\n    public function handle()\n    {\n        \$this->info('{$this->moduleName} executed successfully.');\n    }\n}\n";
+            $stub = "<?php\n\nnamespace $namespace;\n\nuse Illuminate\\Console\\Command;\n\nclass $className extends Command\n{\n    protected \$signature = '$commandSignature';\n    protected \$description = 'Command for $this->moduleName module';\n    public function handle()\n    {\n        \$this->info('{$this->moduleName} executed successfully.');\n    }\n}\n";
             file_put_contents($path, $stub);
             $this->addResult('Command', $path, true);
         } else {
